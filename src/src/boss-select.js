@@ -174,4 +174,4 @@ export function bossLevel(requested) {
   return 'normal';
 }
 export const bossBest = (level) => 'small-magic.boss.sun' + (level === 'hard' ? '' : `.${level}`);
-export const HYPERION = { id: 'sun', name: '许珀里翁', kicker: 'The Sun That Walks', art: 'ui/boss-sun.webp', best: bossBest, win: [0.11, 0.12, 0.9, 0.84], sun: [0.54, 0.145, 0.22], plate: 0.874 };
+export const HYPERION = { id: 'sun', name: 'Hyperion', kicker: 'The Sun That Walks', art: 'ui/boss-sun.webp', best: bossBest, win: [0.11, 0.12, 0.9, 0.84], sun: [0.54, 0.145, 0.22], plate: 0.874 };
