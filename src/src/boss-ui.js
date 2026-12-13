@@ -97,14 +97,14 @@ export function createBossUi({ fight, boards, inBoss, page, draw, current, play,
       if (!pages.bosses.read) { pages.bosses.read = true; for (const id of BOARD_ORDER) reread(id); }
       return {
         title: 'BOSS',
-        lines: [...BOSS_ORDER.map((id) => ({ do: 'fight', boss: id, text: card(id) })), { do: 'hyperion', text: hyperionCard() }, { do: 'boards', text: '排行榜' }, inBoss ? { do: 'title', text: '回到标题' } : { do: 'back', text: '返回' }],
+        lines: [...BOSS_ORDER.map((id) => ({ do: 'fight', boss: id, text: card(id) })), { do: 'hyperion', text: hyperionCard() }, { do: 'boards', text: 'Leaderboards' }, inBoss ? { do: 'title', text: 'Return to title' } : { do: 'back', text: 'Back' }],
         after: '<p class="small">Each boss is fought with nine spells of his own, and the book is sealed</p>',
         // (in Boss Mode, Esc leaves nothing: going to the title is a choice, made on its line)
         esc: inBoss ? 'none' : 'back',
       };
     },
     boards: () => ({
-      title: '排行榜',
+      title: 'Leaderboards',
       text: `<p class="small">Each boss's best scores: a clear's score, out of 1000, and its grade</p>${board(showing)}`,
       lines: [...BOARD_ORDER.map((id) => ({ do: 'board', boss: id, text: BOARDS[id].name, on: showing === id })), { do: 'unboards', text: '返回' }],
       esc: 'unboards',
@@ -112,7 +112,7 @@ export function createBossUi({ fight, boards, inBoss, page, draw, current, play,
     result: () => ({
       title: last?.won ? 'Victory' : 'Defeat',
       text: last ? resultHtml(last) : '',
-      lines: [{ do: 'retry', text: '重试' }, { do: 'tobosses', text: '返回 BOSS 列表' }, last?.won && post.state === 'guest' && { do: 'signin', text: '登录并发布成绩' }, boards.on && { do: 'boards', text: '排行榜' }],
+      lines: [{ do: 'retry', text: 'Retry' }, { do: 'tobosses', text: 'Return to Bosses' }, last?.won && post.state === 'guest' && { do: 'signin', text: 'Sign in to post score' }, boards.on && { do: 'boards', text: 'Leaderboards' }],
       after: last?.won ? postLine() : '',
       esc: 'tobosses',
     }),
