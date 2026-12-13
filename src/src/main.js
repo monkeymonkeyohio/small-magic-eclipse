@@ -1503,7 +1503,7 @@ if (!capture) {
   if (music) { for (const what of ['pointerdown', 'keydown']) addEventListener(what, () => music.wake()); onQuiet = (v) => { SET.sound = !v; music.quiet = v; }; }
   lab.music = music;
   if (!testing) settle();
-  const BACK = { do: 'back', text: '返回' };
+  const BACK = { do: 'back', text: 'Back' };
   const key = (k, what) => `<div><i>${k}</i><span>${what}</span></div>`;
   let bossSelect = null;
     const pages = {
