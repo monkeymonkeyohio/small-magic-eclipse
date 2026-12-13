@@ -58,8 +58,8 @@ export const BOSS_TUNING = {
 const TUNE = BOSS_TUNING;
 export const OPENING = TUNE.opening;
 export const BOSSES = {
-  orvane: {
-    id: 'orvane', name: '奥凡', epithet: '灰烬之王', art: 'ui/15.webp',
+    orvane: {
+    id: 'orvane', name: 'Orvane', epithet: 'King of Ash', art: 'ui/15.webp',
     line: 'He is bored of you until you surprise him. Frost him, then burn him; turn his Rends; break his Verdict.',
     // (slots 1 to 9: docs/BOSS-MODE.md says why each)
     loadout: ['fire', 'frost', 'wind', 'explosion', 'singularity', 'tornado', 'time', 'cleave', 'domain'],
@@ -70,7 +70,7 @@ export const BOSSES = {
     stat: 'boss-orvane',
   },
   mahoraga: {
-    id: 'mahoraga', name: '摩合罗迦', epithet: '神将', art: 'ui/12.webp',
+    id: 'mahoraga', name: 'Mahoraga', epithet: 'Divine General', art: 'ui/12.webp',
     line: 'He learns whatever you repeat. Change your magic when the wheel turns, and cut him apart.',
     loadout: ['fire', 'frost', 'wind', 'explosion', 'singularity', 'time', 'cleave', 'purple', 'shrine'],
     limits: TUNE.limits.mahoraga,
@@ -88,7 +88,7 @@ export const BOSS_ORDER = ['orvane', 'mahoraga'];
 // are made as theirs are, one board for each level.
 export const HYPERION_LEVELS = [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']];
 export const HYPERION_BOSS = {
-  id: 'hyperion', name: '许珀里翁', epithet: '行走的太阳', art: 'ui/boss-sun-medal.webp',
+  id: 'hyperion', name: 'Hyperion', epithet: 'The Sun That Walks', art: 'ui/boss-sun-medal.webp',
   line: 'A mountain walks the meadow with the sun for a head. Dash up over his slams and bring the sky down on him.',
   loadout: BOSS_SPELLS,
   rule: 'Easy, Normal or Hard &middot; the book is sealed &middot; dash in the air as often as you like',
