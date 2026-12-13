@@ -152,7 +152,7 @@ export function createKing({ air, world, ruin, fx, fire, scene, camera, walker, 
   /** What he shows before a blow (a glint: parry it; a red ring: get out of it), as it is shown: for the eye, and kept a
    * moment for whoever watches for it (the checks' player reads it as a person would). */
   const cueLog = [];
-  const cue = (p, kind, scale = 1, eta = null) => { halo?.flash(p, kind, scale); if (kind === 'peril' && !slot) hud?.peril(p, eta); /* (ui/combat) */ cueLog.push({ kind, t: myClock, eta, scale }); if (cueLog.length > 40) cueLog.shift(); if (kind === 'parry' || kind === 'peril') { why.tell({ by: '奥凡', kind, eta, move: moveNow() }); feelBus.emit('tell', { kind, eta, at: p.clone?.() ?? p, move: moveNow() }); } };
+  const cue = (p, kind, scale = 1, eta = null) => { halo?.flash(p, kind, scale); if (kind === 'peril' && !slot) hud?.peril(p, eta); /* (ui/combat) */ cueLog.push({ kind, t: myClock, eta, scale }); if (cueLog.length > 40) cueLog.shift(); if (kind === 'parry' || kind === 'peril') { why.tell({ by: 'Orvane', kind, eta, move: moveNow() }); feelBus.emit('tell', { kind, eta, at: p.clone?.() ?? p, move: moveNow() }); } };
   // (what he is doing, by name, for the log: the blow inside a string, or the act)
   const moveNow = () => (act ? (act.kind === 'combo' ? act.sub?.kind ?? act.chain?.[act.i] ?? 'combo' : act.kind) : 'idle');
   let sparkNow = false;
@@ -190,7 +190,7 @@ export function createKing({ air, world, ruin, fx, fire, scene, camera, walker, 
 
   // ---- he, as an entity ----
   const me = {
-    name: '奥凡', faction: 'wild', boss: true, king: true, alive: false, solid: true, radius: 0.55, height: TALL * 0.97,
+    name: 'Orvane', faction: 'wild', boss: true, king: true, alive: false, solid: true, radius: 0.55, height: TALL * 0.97,
     pos: V(), status: createStatus(),
     takes: (h) => takes(h),
     voidHit: (o) => voidHit(o), voidOver: (o) => voidOver(o), head: (out) => (body ? body.at('Head', out) : out.copy(me.pos).setY(me.pos.y + TALL * 0.9)), breaksOut: false, spared: false,
@@ -451,7 +451,7 @@ export function createKing({ air, world, ruin, fx, fire, scene, camera, walker, 
   function strikePlayer(kind, amount, { push = 0, lift: up = 0, dir = null, breaks = true, parry = 'parry', heavy = false, src = 'body' } = {}) {
     const r = guard?.meet({ kind: parry, from: me }) ?? null;
     lastMeet = r; lastMeetAt = myClock;
-    why.met({ by: '奥凡', move: moveNow(), result: r, ago: guard?.dashedAgo, peril: parry === 'peril' });
+    why.met({ by: 'Orvane', move: moveNow(), result: r, ago: guard?.dashedAgo, peril: parry === 'peril' });
     mind.met?.(r, parry);
     if (r === 'perfectDodge') { slipped(centreOf(player, V()), heavy, src); return 0; }
     if (r === 'dodge') { feelBus.emit('slip', { at: centreOf(player, V()), foe: me.pos.clone(), player: player.pos.clone(), move: moveNow() }); return 0; }
@@ -474,7 +474,7 @@ export function createKing({ air, world, ruin, fx, fire, scene, camera, walker, 
     const r = guard.meet({ kind: 'parry', from: me });
     if (r !== 'perfectDodge') return null;
     lastMeet = r; lastMeetAt = myClock; mind.met?.(r, 'parry');
-    why.met({ by: '奥凡', move: moveNow(), result: r, ago: guard.dashedAgo, from: 'start' });
+    why.met({ by: 'Orvane', move: moveNow(), result: r, ago: guard.dashedAgo, from: 'start' });
     slipped(centreOf(player, V()), heavy, src);
     return r;
   }
