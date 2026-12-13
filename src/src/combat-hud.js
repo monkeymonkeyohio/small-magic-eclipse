@@ -32,7 +32,7 @@ import { inkPath, wobble, rng, inkURL, inkFront, inkWash, ashFlakes, FRONT } fro
 import { PHENOMENA, stepsTo } from './adaptation.js';
 
 // (his one epithet, as the copy has it: on his card and in his band)
-const EPITHET = '灰烬之王';
+const EPITHET = 'The Ashen King';
 const INK = [14, 16, 22], PAPER = [237, 230, 214], GOLD = [232, 176, 74], EMBER = [255, 110, 40], ASH = [141, 138, 131], TEAL = [78, 196, 186];
 // (an ally's colour: Mahoraga's own pale bronze, not your teal nor his enemy's gold, and dark enough that the paper
 // ghost still reads on it)
@@ -851,7 +851,7 @@ export function combatHud() {
       drain += ((down ? 0.92 : 0) - drain) * Math.min(1, dt * (down ? 3.2 : 4));
       if (drain < 0.003) drain = 0;
       if (down) { hushMin = Math.max(hushMin, clock + 0.05); needCalm = true; }
-      if (down && ft >= 1.0 && (!rite || rite.kind !== 'fell')) { rite = { kind: 'fell', text: '已击倒', at: clock, hold: 1e9, st: 'wait' }; }
+      if (down && ft >= 1.0 && (!rite || rite.kind !== 'fell')) { rite = { kind: 'fell', text: 'Fallen', at: clock, hold: 1e9, st: 'wait' }; }
       if (rite?.kind === 'fell' && down && ft >= 1.5 && fellLost && !ritePrompt.classList.contains('on')) { ritePrompt.innerHTML = '<em>Enter</em>Try again'; ritePrompt.classList.add('on'); }
       // (the hush)
       greyNow = Math.max(greyK, drain); if (greyNow < 0.02) greyNow = 0; // (and all the way back: no grey left on at 3%)
