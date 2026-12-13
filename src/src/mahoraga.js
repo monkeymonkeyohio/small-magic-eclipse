@@ -63,7 +63,7 @@ const GROWS = 0.12, GROWN = 2.0;
 /** Where it is kept, from one visit to the next, whether he has been subjugated, and how he is to come. */
 const KEEP = 'small-magic.mahoraga';
 /** The words, and when each is said, held (s); and when it can no longer be taken back. Tamed, it is said faster. */
-const WORDS = ['以这份宝物，我召唤……', '八握剑', '异戒神将', '摩合罗迦'];
+const WORDS = ['With this treasure I summon...', 'Eight-Handled Sword', 'Divergent Sila Divine General', 'Mahoraga'];
 const SAID = [0.5, 2.05, 2.85, 3.7], COMMIT = 4.05, SAID_TAME = [0.3, 0.95, 1.45, 2.05], COMMIT_TAME = 2.3;
 /** The summoning, after the last word (s): the shadow runs out; the wheel is made; he rises; he has risen; all stops; he turns; he arrives; and they are let go. */
 const BEAT = { wheel: 1.35, rise: 2.7, risen: 5.0, still: 5.1, arrive: 7.0, free: 8.1 };
@@ -102,7 +102,7 @@ const ALLY_TIME = 2.4;
 const TIMBERED = [SITES.cottage, SITES.mill];
 /** The repair: how high it starts (the crown is 1), so that the wheel has snapped round before it is on him, how fast it comes down him, and when his forearm grows and has grown (s). */
 const FRONT = 1.27, FRONT_SPEED = 1.1, GROW = [0.35, 0.75];
-const HP_SHOW = { name: '八握剑·异戒神将·摩合罗迦' };
+const HP_SHOW = { name: 'Eight-Handled Sword Divergent Sila Divine General Mahoraga' };
 
 // ---- what is kept, for both of him ----
 const kept = (() => { try { return JSON.parse(localStorage.getItem(KEEP) ?? '{}'); } catch { return {}; } })();
@@ -284,7 +284,7 @@ function createShikigami({ air, world, ruin, fx, fire, scene, camera, walker, en
     box.innerHTML = `<div class="n">${HP_SHOW.name}</div><div class="b"><i class="lag"></i><i class="now"></i></div><div class="a"></div>`;
     const sayEl = document.createElement('div'); sayEl.id = 'mh-say';
     const end = document.createElement('div'); end.id = 'mh-end';
-    end.innerHTML = '<div class="r"></div><div class="w">神将已臣服</div><div class="r"></div><div class="s">摩合罗迦现在站在你身边 · 可在设置中再次发动仪式</div>';
+    end.innerHTML = '<div class="r"></div><div class="w">DIVINE GENERAL TAMED</div><div class="r"></div><div class="s">Mahoraga now stands at your side &middot; the ritual can be fought again in Settings</div>';
     document.body.append(box, sayEl, end);
     const now = box.querySelector('.now'), lag = box.querySelector('.lag'), list = box.querySelector('.a'), bar = box.querySelector('.b');
     let shownK = -1, listed = '', chained = 0;
@@ -316,7 +316,7 @@ function createShikigami({ air, world, ruin, fx, fire, scene, camera, walker, en
 
   // ---- he, as an entity: what is struck, what he hunts with ----
   const me = {
-    name: '摩合罗迦', faction: 'wild', alive: false, solid: true, radius: 1.25, height: 1.95 * S,
+    name: 'Mahoraga', faction: 'wild', alive: false, solid: true, radius: 1.25, height: 1.95 * S,
     pos: V(), status: createStatus(),
     get adaptation() { return adapt; },
     /** Set to guard (tamed, `Q`): he stands between whoever called him and what threatens them, his arms across him. */
@@ -2449,7 +2449,7 @@ function createShikigami({ air, world, ruin, fx, fire, scene, camera, walker, en
     /** Once he is theirs: the summoning as theirs, or the ritual fought again (`=` pressed again while it is in hand). */
     toggle() { if (!kept.tamed) return false; kept.ritual = !kept.ritual; keep(); say('order', {}); return true; },
     /** What the spell is called where it is shown: which of the two it will be. */
-    get label() { return !kept.tamed ? '摩合罗迦' : kept.ritual ? '摩合罗迦 · 仪式' : '摩合罗迦 · 在你身边'; },
+    get label() { return !kept.tamed ? 'Mahoraga' : kept.ritual ? 'Mahoraga · Ritual' : 'Mahoraga · At your side'; },
     /** (for trying it: as if he had been subjugated, or never) */
     set tamed(v) { kept.tamed = Boolean(v); if (!v) kept.ritual = false; keep(); },
     get busy() { return phase !== 'idle'; },
@@ -3067,7 +3067,7 @@ export function createMahoraga(o) {
     /** Once he is theirs: his coming as theirs, or the ritual fought again (not while words are being said). */
     toggle() { if (!kept.tamed || both.some((m) => m.phase === 'ritual')) return false; kept.ritual = !kept.ritual; keep(); say('order', {}); return true; },
     /** What the spell is called where it is shown; and what pressing its key again would do, for whoever has not found it out. */
-    get label() { return !kept.tamed ? '摩合罗迦' : kept.ritual ? '摩合罗迦 · 仪式' : '摩合罗迦 · 在你身边'; },
+    get label() { return !kept.tamed ? 'Mahoraga' : kept.ritual ? 'Mahoraga · Ritual' : 'Mahoraga · At your side'; },
     get tip() {
       if (!kept.tamed) return '';
       if (kept.ritual) return allyOne.phase === 'ally' ? 'Hold to call the ritual: yours will fight it · = again: yours' : 'Hold to call the ritual · = again: at your side';
