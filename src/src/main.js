@@ -1506,33 +1506,28 @@ if (!capture) {
   const BACK = { do: 'back', text: '返回' };
   const key = (k, what) => `<div><i>${k}</i><span>${what}</span></div>`;
   let bossSelect = null;
-  const pages = {
+    const pages = {
     hyperion: () => ({ own: bossSelect }),
     main: () => ({
-      // (why a duel did not start is said under the choices, not over them: the main menu stands in the one place always)
-      // (Bosses second, under Sandbox: the two ways in that are always there to play alone, the boss fights being the new
-      // one, ahead of the duels, two of which are only on Patch)
       lines: [
-        { do: 'sandbox', text: '沙盒' },
-        { do: 'bosses', text: 'BOSS' },
-        { do: 'practise', text: '练习' },
-        { do: 'friend', text: '和朋友对战', off: !online },
-        { do: 'quick', text: '快速匹配', off: !online },
-        dev && duel && { do: 'rules', text: '规则', value: duel.sets[rulesKey].name },
-        { do: 'controls', text: '操作' },
-        { do: 'settings', text: '设置' },
-        { do: 'credits', text: '制作名单' },
+        { do: 'sandbox', text: 'Sandbox' },
+        { do: 'bosses', text: 'Bosses' },
+        { do: 'practise', text: 'Practise' },
+        { do: 'friend', text: 'Play a friend', off: !online },
+        { do: 'quick', text: 'Quick match', off: !online },
+        dev && duel && { do: 'rules', text: 'Rules', value: duel.sets[rulesKey].name },
+        { do: 'controls', text: 'Controls' },
+        { do: 'settings', text: 'Settings' },
+        { do: 'credits', text: 'Credits' },
       ],
       after: `${net?.state.why ? `<p><b>${WHY[net.state.why] ?? 'Could not connect'}</b></p>` : ''}${online ? '' : '<p class="small">Duels against other players are played on Patch</p>'}`,
     }),
-    friend: () => ({ title: '和朋友对战', text: `<p>Send your friend the link</p>${copied && !copied.copied ? `<p class="link">${copied.link}</p>` : ''}`, lines: [{ do: 'copy', text: copied?.copied ? 'Link copied' : 'Copy link' }, BACK] }),
-    // (nobody may be looking just then: the wait can be spent against the game's own rival, and the match begins
-    // over it when someone comes)
-    quick: () => ({ title: '快速匹配', text: '<p>Looking for a rival</p>', lines: [{ do: 'warmup', text: '等待时先练两手' }, BACK] }),
+    friend: () => ({ title: 'Play a friend', text: `<p>Send your friend the link</p>${copied && !copied.copied ? `<p class="link">${copied.link}</p>` : ''}`, lines: [{ do: 'copy', text: copied?.copied ? 'Link copied' : 'Copy link' }, BACK] }),
+    quick: () => ({ title: 'Quick match', text: '<p>Looking for a rival</p>', lines: [{ do: 'warmup', text: 'Practise while waiting' }, BACK] }),
     joining: () => ({ title: net?.state.mode === 'quick' ? 'Quick match' : 'Play a friend', text: '<p>Joining</p>', lines: [BACK] }),
-    rules: () => ({ title: '规则', text: '<p class="small">Which rules a duel is fought by, while they are being tried</p>', lines: [...Object.entries(duel.sets).map(([k, v]) => ({ do: 'pick', rules: k, text: v.name, on: k === rulesKey })), BACK] }),
+    rules: () => ({ title: 'Rules', text: '<p class="small">Which rules a duel is fought by, while they are being tried</p>', lines: [...Object.entries(duel.sets).map(([k, v]) => ({ do: 'pick', rules: k, text: v.name, on: k === rulesKey })), BACK] }),
     controls: () => ({
-      title: '操作',
+      title: 'Controls',
       text: `<div class="keys">${(device === 'pad' ? (duel
         ? [[G('ls'), 'Move'], [G('rs'), 'Aim'], [G('south'), 'Jump, and again in the air'], [G('r2'), `Dash; upward with ${G('south')} held`], [`${G('r1')} tapped`, 'Lightning'], [`${G('r1')} held`, 'Fire, larger the longer'], [G('l2'), 'Ward'], [G('west'), 'Wall of stone'], [G('north'), 'Explosion'], [`${G('l1')} held`, 'Frost'], [G('r3'), 'Change the view'], [G('start'), 'Pause']]
         : [[G('ls'), 'Move'], [G('rs'), 'Look'], [G('l3'), 'Sprint'], [G('south'), 'Jump'], [G('east'), `Dash; upward with ${G('south')} held`], [G('r2'), 'Cast; hold for more'], ...(COLOSSUS ? [[`${G('r2')}, with the tenth spell`, 'The Colossus: hold, then let go']] : []), [`${G('l1')} ${G('r1')}`, 'Change spell, round the spells on keys'], [G('book'), `The book of spells, where spells are put on keys: ${G('ls')} or ${G('dpad')} steps through it, ${G('south')} or ${G('west')} asks which key, ${G('east')} shuts it`], [`Asked which key`, `Choose one on the ribbons with ${G('ls')} or ${G('dpad')} and press ${G('south')}: the spell is on it, and in hand (${G('west')}: the book stays); ${G('east')} leaves it`], [`${G('r2')}, then ${G('r2')} held and ${G('rs')}`, 'Cleave: time stops; draw the line, let go to cut'], [G('l2'), 'Cleave: never mind'], [`${G('r2')}, with The World`, 'Stop time, or let it move; held, wind it back'], [G('west'), 'Let time move, whatever is in hand, once it is stopped'], [`${G('l2')}, with The World`, 'The World strikes, in stopped time'], [`${G('r2')}, with Unlimited Void`, 'A fifth of a second; held through the words, it stays. Dash to step out'], [`${G('r2')} held, then ${G('l1')} ${G('r1')} or ${G('dpad')}`, `Shrine: left for the slow one, right for the fast; ${G('dpad')} up and down, how wide (10 to 60 m)`], ...(shades ? [[`${G('south')} twice`, bossFight ? 'Fly: not in a boss fight' : `Fly: ${G('south')} held rises, ${G('dpad')} down sinks, ${G('south')} twice again comes down`]] : []), [`${G('north')}, held`, 'Reset the meadow'], [G('r3'), 'Change the view'], [G('start'), 'Pause']])
@@ -1540,35 +1535,32 @@ if (!capture) {
         : [['W A S D', 'Move'], ['Shift', 'Dash; upward with Space. Held on, sprint'], ['Space', 'Jump'], ['T', 'Stop time, or let it move: whatever is in hand, once it is stopped'], ...(shades ? [['Space twice', bossFight ? 'Fly: not in a boss fight' : 'Fly: Space held rises, C held sinks, Space twice again comes down']] : []), ['Left button', 'Cast; hold for more'], [keysSaid(), 'The spell on that key'], ['The wheel', 'Change spell, round the spells on keys'], ['Tab', 'The book of spells, where spells are put on keys; Tab again shuts it'], ['A click on a spell, in the book', 'The wheel of keys asks which key: click one, and it is on that key and in hand (what was there goes back to the book); click away, nothing changes'], ['Right button held, in the book', 'The wheel of keys: on a spell, flick to a key and let go to tie it there'], [`${keysSaid()}, in the book`, 'Tie the spell pointed at to that key at once'], ['The wheel, in the book', 'Turn the page'], ...(COLOSSUS ? [['The Colossus', 'Hold, then let go: a giant strikes where the circle is']] : []), [`${keyOf('cleave')}: click, then drag`, 'Cleave: time stops; draw the line, let go to cut'], [`${keyOf('purple')}: hold, then let go`, 'Void Lance: Draw, then Spurn, made one and thrown. Hold on for the incantation'], [`${keyOf('atomic')}: hold, then let go`, 'Nova Within: everything round you is dust. Hold on to reach everywhere'], [keyOf('mahoraga'), 'Mahoraga: select again to switch between ally and ritual'], [`${keyOf('time')}`, 'The World: press to stop time, again (or T) to let it move; hold to wind it back'], ['Right button, time stopped', 'The World strikes'], [`${keyOf('domain')}: click`, 'Unlimited Void: a fifth of a second; hold through the words and it stays. Dash to step out'], [`${keyOf('shrine')}: hold, then 1 or 2`, 'Shrine: 1 for the slow one, 2 for the fast; the wheel, how wide (10 to 60 m)'], ['Right button', 'Cleave: never mind'], ['R', 'Reset the meadow'], ['V', 'Change the view'], ['P or Esc', 'Pause'], ['M', 'Sound on or off'], ['H', 'Hide the line of controls']]).map(([a, b]) => key(a, b)).join('')}</div>`,
       lines: [BACK],
     }),
-    settings: () => ({
-      title: '设置',
+        settings: () => ({
+      title: 'Settings',
       lines: [
-        { do: 'sound', text: '声音', value: SET.sound ? 'on' : 'off' },
-        dev && { do: 'menus', text: '菜单音效', value: MENUS.find(([k]) => k === SET.menu)?.[1] ?? 'paper', off: !SET.sound },
-        music && { do: 'music', text: '音乐', value: SET.music ? 'on' : 'off' },
-        music && !begun && { do: 'piece', text: '棋子', value: music.pieces.find((p) => p.id === SET.piece)?.name ?? '', off: !SET.music || !SET.sound },
-        { do: 'view', text: '视角', value: SET.behind ? 'from behind him' : 'through his eyes' },
-        { do: 'quality', text: '画质', value: grade.fixed ? grade.name : GRADES.includes(SET.quality) ? SET.quality : `auto (${grade.name})`, off: grade.fixed },
-        { do: 'fps', text: '显示帧率', value: SET.fps ? 'on' : 'off' },
-        // (once the Divine General is theirs: whether he comes as theirs, or the ritual is fought again)
-        mahoraga?.tamed && { do: 'mahoraga', text: '摩合罗迦', value: mahoraga.ritual ? 'the ritual, untamed' : 'at your side' },
-        dev && { do: 'look', text: '四处张望', value: LOOKS[SET.look] ?? 'as made' },
-        { do: 'padkind', text: '手柄显示为', value: KINDS.find(([k]) => k === SET.pad)?.[1] ?? KINDS[0][1] },
+        { do: 'sound', text: 'Sound', value: SET.sound ? 'on' : 'off' },
+        dev && { do: 'menus', text: 'Menu sounds', value: MENUS.find(([k]) => k === SET.menu)?.[1] ?? 'paper', off: !SET.sound },
+        music && { do: 'music', text: 'Music', value: SET.music ? 'on' : 'off' },
+        music && !begun && { do: 'piece', text: 'Piece', value: music.pieces.find((p) => p.id === SET.piece)?.name ?? '', off: !SET.music || !SET.sound },
+        { do: 'view', text: 'View', value: SET.behind ? 'from behind him' : 'through his eyes' },
+        { do: 'quality', text: 'Quality', value: grade.fixed ? grade.name : GRADES.includes(SET.quality) ? SET.quality : `auto (${grade.name})`, off: grade.fixed },
+        { do: 'fps', text: 'Show FPS', value: SET.fps ? 'on' : 'off' },
+        mahoraga?.tamed && { do: 'mahoraga', text: 'Mahoraga', value: mahoraga.ritual ? 'the ritual, untamed' : 'at your side' },
+        dev && { do: 'look', text: 'Look about', value: LOOKS[SET.look] ?? 'as made' },
+        { do: 'padkind', text: 'Controller', value: KINDS.find(([k]) => k === SET.pad)?.[1] ?? KINDS[0][1] },
         BACK,
       ],
     }),
-    // (in a game: stopped, or, against another player, only the mouse let go, for their page goes on)
     pause: () => (bossFight ? {
-      // (Boss Mode: Leave the fight is the Bosses page again)
-      title: '已暂停', esc: 'resume',
-      lines: [{ do: 'resume', text: '继续' }, { do: 'retry', text: '重试' }, { do: 'controls', text: '操作' }, { do: 'settings', text: '设置' }, { do: 'unfight', text: '离开战斗' }],
+      title: 'Paused', esc: 'resume',
+      lines: [{ do: 'resume', text: 'Resume' }, { do: 'retry', text: 'Retry' }, { do: 'controls', text: 'Controls' }, { do: 'settings', text: 'Settings' }, { do: 'unfight', text: 'Leave the fight' }],
     } : {
       title: net?.playing ? '' : 'Paused', esc: 'resume',
-      lines: [{ do: 'resume', text: '继续' }, hyperion?.outcome && { do: 'hyperion-retry', text: '再战一场' }, { do: 'controls', text: '操作' }, { do: 'settings', text: '设置' }, !duel && { do: 'credits', text: '制作名单' }, !duel && spells && { do: 'bosses', text: 'BOSS' }, { do: 'leave', text: net?.playing ? '离开决斗' : '返回标题' }],
+      lines: [{ do: 'resume', text: 'Resume' }, hyperion?.outcome && { do: 'hyperion-retry', text: 'Fight again' }, { do: 'controls', text: 'Controls' }, { do: 'settings', text: 'Settings' }, !duel && { do: 'credits', text: 'Credits' }, !duel && spells && { do: 'bosses', text: 'Bosses' }, { do: 'leave', text: net?.playing ? 'Leave duel' : 'Return to title' }],
     }),
     credits: () => ({
-      title: '制作名单',
-      text: '<p><b>Small Magic: Eclipse（大魔法师）</b> 由 oddava 与 Patch 制作，源自 blendi 的 <i>Small Magic</i>。</p><p><b>本中文版</b>：由 <b>梦神</b> 负责汉化与优化（文本翻译、界面汉化、存档解锁脚本）。游戏内容与原版一致，未改动玩法。</p><p><b>汉化反馈 / 交流群</b>：QQ 群 <b>984074316</b></p><p>奥凡·灰烬之王：身体为本作在 Blender 中建模，灰烬裁决在他的自建骨架上做动画；火焰、余烬与灰烬由代码生成。</p><p>伏魔御厨子（Shrine）是 pmar 的法术：想法与最初的实现来自他对本作的改作。</p><p>音乐：Kevin MacLeod（incompetech.com）的 “Achaidh Cheide”、“Enchanted Valley”、“Evening Fall (Harp)”，以 CC BY 4.0 授权（creativecommons.org/licenses/by/4.0）。神社的音乐（shrine.ogg）用音乐模型为本作生成。</p><p>草地、法杖、法术与法阵均由代码生成；守卫（Warden）的身体与所有动作、以及一场战斗的演出方式同样由代码生成。法术徽章（灰烬之王的那枚取自他的模型）与法术书的画面用图像模型绘制。</p><p>字体：IM FELL French Canon（Igino Marini 复刻的 Fell 字体）、Alegreya（Huerta Tipográfica），均为 SIL Open Font License 1.1；书中的手写字为 Alejandro Paul（Sudtipos）的 “Dr Sugiyama”，同为 SIL OFL 1.1。</p><p>草地脚步声：Kenney 的 Impact Sounds（kenney.nl），CC0。录音素材来自 Sonniss GDC Game Audio Bundles。老巫师（?wizard）及其动作为 Mixamo。</p><p>基于 three.js、Steven Bobyn 的 three-avbd，以及 Patch 的破坏模块。</p>',
+      title: 'Credits',
+      text: '<p><b>Small Magic: Eclipse</b> is by oddava and Patch, from blendi\'s <i>Small Magic</i>.</p><p>Orvane, the Ashen King: body modelled in Blender for this build, Ashen Verdict animated on his own rig; fire, embers and ash written in code.</p><p>Malevolent Shrine is pmar\'s spell: the idea and first implementation came from his remix.</p><p>Music: "Achaidh Cheide", "Enchanted Valley", and "Evening Fall (Harp)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Shrine music (shrine.ogg) generated for this build.</p><p>Meadow, staff, spells and seals written in code; the Warden\'s body, animations and fight presentation also written in code. Spell medallions (Orvane\'s taken from his model) and spellbook illustrations painted with image models.</p><p>Fonts: IM FELL French Canon (Fell Types revived by Igino Marini) and Alegreya (Huerta Tipográfica), both SIL Open Font License 1.1; handwriting in the book is "Dr Sugiyama" by Alejandro Paul (Sudtipos), also SIL OFL 1.1.</p><p>Grass footsteps: Kenney\'s Impact Sounds (kenney.nl), CC0. Field recordings from Sonniss GDC Game Audio Bundles. Old wizard (?wizard) and animations from Mixamo.</p><p>Built on three.js, Steven Bobyn\'s three-avbd, and Patch\'s destruction module.</p>',
       lines: [BACK],
     }),
   };
