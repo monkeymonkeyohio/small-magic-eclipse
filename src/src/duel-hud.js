@@ -24,8 +24,8 @@ const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
 //   pad    what calls it on a controller: a button named by where it is (pads.js)
 //   needs  shown only under rules that have this turned on (`rules[needs].on`)
 const SPELLS = [
-  { k: 'spark', wait: 'bolt', art: 'lightning', c: '#9fc6ff', key: 'L', pad: 'r1', note: '轻点', needs: 'spark' },
-  { k: 'bolt', art: '1', c: '#ff9a3c', key: 'L', pad: 'r1', note: '按住' },
+  { k: 'spark', wait: 'bolt', art: 'lightning', c: '#9fc6ff', key: 'L', pad: 'r1', note: 'Tap', needs: 'spark' },
+  { k: 'bolt', art: '1', c: '#ff9a3c', key: 'L', pad: 'r1', note: 'Hold' },
   { k: 'ward', art: 'ward', c: '#7fd8ff', key: 'R', pad: 'l2' },
   { k: 'wall', art: 'wall', c: '#f0bd62', key: 'F', pad: 'west' },
   { k: 'blast', art: '5', c: '#ff6a2a', key: 'Q', pad: 'north' },
