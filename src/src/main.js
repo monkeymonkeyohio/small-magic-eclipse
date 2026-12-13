@@ -752,7 +752,7 @@ if (bossMode && spells) {
     time.only = 4;
     zenith.frees = true;
   } catch (e) {
-    lack('许珀里翁加载失败。返回标题后可以再试一次。');
+    lack('Failed to load Hyperion. Return to title to try again.');
     console.error('Could not load Hyperion', e);
   }
 }
